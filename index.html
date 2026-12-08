@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#30271F">
+  <title>VigenèreLab: nauka o szyfrze Vigenère'a</title>
+  <meta name="description" content="Profesjonalny portal edukacyjny poświęcony szyfrowi Vigenère'a, jego historii, matematyce i kryptoanalizie.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Libre+Baskerville:wght@400;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#glowna">Przejdź do treści</a>
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="#start" aria-label="VigenèreLab: strona główna">
+        <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true">
+          <circle cx="21" cy="21" r="18" fill="none" stroke="currentColor" stroke-width="2"/>
+          <circle cx="21" cy="21" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M21 3v36M3 21h36M8.3 8.3l25.4 25.4M33.7 8.3L8.3 33.7" stroke="currentColor" stroke-width="1"/>
+          <circle cx="21" cy="21" r="3" fill="#E58A32"/>
+        </svg>
+        <span>Vigenère<b>Lab</b></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Otwórz menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="navLinks" class="nav-links" aria-label="Główna nawigacja">
+        <a href="#start" class="active">Start</a>
+        <a href="#o-szyfrze">O szyfrze</a>
+        <a href="#historia">Historia</a>
+        <a href="#tabula">Tabula Recta</a>
+        <a href="#matematyka">Matematyka</a>
+        <a href="#dziedzictwo">Dziedzictwo</a>
+        <a href="#laboratorium">Laboratorium</a>
+        <a href="#gra">Gra i Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="glowna">
+    <section id="start" class="hero section-observed">
+      <div class="hero-grid container">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Od długopisu do urządzeń cyfrowych</p>
+          <h1>Szyfr Vigenère’a: historia, mechanizm i złamanie</h1>
+          <p class="lead">Ponad trzy wieki uchodził za <strong>„le chiffre indéchiffrable”</strong>, czyli szyfr nie do złamania. Nie był jednak niezwyciężony. Tutaj możesz samodzielnie sprawdzić, dlaczego kształt klucza i ponowne użycie liter decydują o odporności.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#o-szyfrze">Poznaj szyfr</a>
+            <a class="button button-secondary" href="#laboratorium">Uruchom laboratorium</a>
+          </div>
+        </div>
+        <div class="hero-visual reveal" aria-label="Schemat koncentrycznej tarczy szyfrującej">
+          <svg viewBox="0 0 520 520" role="img">
+            <defs>
+              <filter id="shadow"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-opacity=".12"/></filter>
+            </defs>
+            <g transform="translate(260 260)" filter="url(#shadow)">
+              <circle r="220" fill="#FFF9F0" stroke="#30271F" stroke-width="3"/>
+              <circle r="178" fill="#EAD9C3" stroke="#E58A32" stroke-width="2"/>
+              <circle r="126" fill="#FFF9F0" stroke="#30271F" stroke-width="2"/>
+              <circle r="72" fill="#30271F"/>
+              <g fill="#30271F" font-family="'Libre Baskerville', serif" font-size="20" text-anchor="middle">
+                <text x="0" y="-188">A</text><text x="94" y="-163">F</text><text x="163" y="-94">K</text>
+                <text x="188" y="7">P</text><text x="94" y="163">V</text><text x="-94" y="163">X</text>
+                <text x="-188" y="7">C</text><text x="-163" y="-94">H</text>
+              </g>
+              <g fill="#E58A32" font-family="'DM Mono', monospace" font-size="15" text-anchor="middle">
+                <text x="0" y="-138">W = 22</text><text x="100" y="-48">K = 10</text>
+                <text x="0" y="110" fill="#30271F">C = 6</text>
+              </g>
+              <path d="M0 -72L62 36L-62 36Z" fill="#F2C94C" stroke="#30271F" stroke-width="2"/>
+              <text y="-4" text-anchor="middle" fill="#30271F" font-family="'DM Mono', monospace" font-weight="700" font-size="19">C₆</text>
+              <text y="68" text-anchor="middle" fill="#30271F" font-family="'DM Mono', monospace" font-size="14">(22+10) mod 26</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="stat-strip container reveal">
+        <div><strong>1553</strong><span>opis algorytmu</span></div>
+        <div><strong>26 × 26</strong><span>macierz Tabula Recta</span></div>
+        <div><strong>310 lat</strong><span>statusu trudnego do złamania</span></div>
+      </div>
+    </section>
+
+    <section id="o-szyfrze" class="section section-observed">
+      <div class="container">
+        <header class="section-heading reveal">
+          <p class="eyebrow">Podstawy</p>
+          <h2>Czym jest szyfr Vigenère’a?</h2>
+          <p>Klasyczny szyfr, który zastępuje litery tekstu jawnego za pomocą cyklicznie zmieniającego się przesunięcia.</p>
+        </header>
+        <div class="card-grid six">
+          <article class="feature-card reveal"><div class="icon-box">A1</div><h3>Zasada działania</h3><p>Jest szyfrem podstawieniowym wieloalfabetowym: każda litera otrzymuje przesunięcie zależne od aktualnej litery tajnego słowa.</p></article>
+          <article class="feature-card reveal"><div class="icon-box">◎</div><h3>Poufność</h3><p>Ukrywa treść przed nieuprawnionym odbiorcą, a powtarzalne litery tekstu jawnego mogą być kodowane różnie.</p></article>
+          <article class="feature-card reveal"><div class="icon-box">!</div><h3>Brak integralności</h3><p>Nie chroni przed manipulacją ani nie potwierdza tożsamości nadawcy. Współczesne systemy wymagają także uwierzytelnienia.</p></article>
+          <article class="feature-card reveal"><div class="icon-box">≠</div><h3>Trzy dziedziny</h3><p><b>Kryptografia</b> projektuje szyfry, <b>kryptoanaliza</b> bada ich słabości, a <b>kryptologia</b> obejmuje obie te dziedziny.</p></article>
+          <article class="feature-card reveal"><div class="icon-box">∿</div><h3>Spłaszczenie częstości</h3><p>Wielokrotne podstawienia maskują charakterystyczny rozkład liter języka polskiego i utrudniają prostą analizę częstotliwości.</p></article>
+          <article class="feature-card reveal"><div class="icon-box">K</div><h3>Zarządzanie kluczem</h3><p>Słowo kluczowe musi być tajne i uzgodnione przez obie strony. Bezpieczne jego przekazanie jest częścią problemu szyfrowania.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="historia" class="section section-alt section-observed">
+      <div class="container">
+        <header class="section-heading reveal">
+          <p class="eyebrow">Linia czasu</p>
+          <h2>Historia „szyfru niezłomnego”</h2>
+        </header>
+        <div class="timeline">
+          <article class="timeline-item reveal"><time>1467</time><div><h3>Leon Battista Alberti</h3><p>Wynalazł dysk szyfrujący i zaproponował ideę zmiennego alfabetu.</p></div></article>
+          <article class="timeline-item reveal"><time>1508</time><div><h3>Johannes Trithemius</h3><p>Opublikował <em>Polygraphię</em> i przedstawił kwadratową tablicę przesunięć.</p></div></article>
+          <article class="timeline-item reveal"><time>1553</time><div><h3>Giovan Battista Bellaso</h3><p>Połączył tablicę Trithemiusa z cyklicznym słowem kluczowym. To on jest faktycznym twórcą tego algorytmu.</p></div></article>
+          <article class="timeline-item reveal"><time>1586</time><div><h3>Blaise de Vigenère</h3><p>W <em>Traicté des Chiffres</em> opisał szyfr autokluczowy. Później algorytm Bellaso błędnie przypisano jego nazwisku.</p></div></article>
+          <article class="timeline-item reveal"><time>1854-1863</time><div><h3>Babbage i Kasiski</h3><p>Pokazali, jak powtarzające się fragmenty i odległości między nimi ujawniają długość klucza.</p></div></article>
+          <article class="timeline-item reveal"><time>1917-1920</time><div><h3>Vernam i Friedman</h3><p>Rozwinęli szyfr z kluczem jednorazowym i sformalizowali Indeks Koincydencji.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="tabula" class="section section-observed">
+      <div class="container">
+        <header class="section-heading reveal">
+          <p class="eyebrow">Mechanizm i warianty</p>
+          <h2>Tabula Recta</h2>
+          <p>Wybierz literę tekstu jawnego i klucza, aby zobaczyć przecięcie macierzy oraz wynik szyfrowania.</p>
+        </header>
+        <div class="mechanism-grid">
+          <article class="mechanism-card reveal"><span>01</span><h3>Cykliczne wyrównanie</h3><p>Klucz powtarza się od początku, dopóki nie obejmie wszystkich liter tekstu jawnego.</p><div class="align-demo"><b>P</b><code>W I T A J C I Y</code><b>K</b><code>K O D K O D K</code></div></article>
+          <article class="mechanism-card reveal"><span>02</span><h3>Odczyt współrzędnych</h3><p>Wiersz wyznacza litera klucza, kolumnę litera tekstu jawnego, a przecięcie daje szyfrogram.</p></article>
+          <article class="mechanism-card reveal"><span>03</span><h3>Warianty rodziny</h3><p><b>Autokey</b> dokłada tekst jawny do strumienia klucza. <b>Beaufort</b> zmienia znak operacji. <b>OTP</b> wykorzystuje jednorazowy, losowy klucz tej samej długości co wiadomość.</p></article>
+        </div>
+
+        <article class="key-motion reveal" aria-label="Interaktywny ruch klucza">
+          <div class="key-motion-copy">
+            <p class="eyebrow">Eksperyment</p>
+            <h3>Klucz w ruchu</h3>
+            <p>Naciśnij przycisk i obserwuj, jak kolejna litera klucza wybiera wiersz Tabula Recta. Zatrzymanie podświetlenia ujawnia dokładne pole działania.</p>
+          </div>
+          <div class="motion-workbench">
+            <label>Hasło <input id="motionKey" value="KOD" maxlength="8"></label>
+            <div id="motionTape" class="motion-tape" aria-live="polite"></div>
+            <div class="motion-actions">
+              <button id="motionStart" class="button button-primary">Uruchom demonstrację</button>
+              <button id="motionStep" class="icon-button">Następny krok</button>
+            </div>
+          </div>
+        </article>
+
+        <div class="tabula-panel reveal">
+          <div class="tabula-controls">
+            <label>Tekst jawny <select id="plainLetter" aria-label="Litera tekstu jawnego"></select></label>
+            <label>Klucz <select id="keyLetter" aria-label="Litera klucza"></select></label>
+            <div class="result-chip">Szyfrogram: <strong id="tabulaResult">?</strong></div>
+            <div id="tabulaFormula" class="formula-preview">Wybierz litery, aby rozpocząć.</div>
+          </div>
+          <div class="tabula-scroll"><div id="tabulaMatrix" class="tabula-matrix" role="grid" aria-label="Macierz Tabula Recta"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="matematyka" class="section section-alt section-observed">
+      <div class="container">
+        <header class="section-heading reveal">
+          <p class="eyebrow">Formalne podstawy</p>
+          <h2>Matematyka szyfru</h2>
+        </header>
+        <div class="math-grid">
+          <article class="math-card reveal"><div class="math-number">01</div><h3>Arytmetyka modularna</h3><p>Literom przyporządkowujemy liczby ze zbioru $\mathbb{Z}_{26}=\{0,\ldots,25\}$: A = 0, B = 1, …, Z = 25. Kongruencja $a \equiv b \pmod{n}$ oznacza identyczną resztę z dzielenia przez $n$.</p><div class="formula">$$A=0,\quad D=3,\quad 29 \equiv 3 \pmod{26}$$</div><p><b>Kryptografia:</b> modulo powoduje, że po Z wracamy do A.</p></article>
+          <article class="math-card reveal"><div class="math-number">02</div><h3>Szyfrowanie i deszyfrowanie</h3><p>Dla klucza o długości $L$ liczymy pozycje liter, a wynik zapisujemy ponownie jako literę.</p><div class="formula">$$C_i \equiv (P_i + K_{i\bmod L}) \pmod{26}$$ $$P_i \equiv (C_i-K_{i\bmod L}+26)\pmod{26}$$</div><p><b>Przykład:</b> $W=22$, $K=10$, więc $C=32\bmod26=6$, czyli G.</p></article>
+          <article class="math-card reveal"><div class="math-number">03</div><h3>NWD i test Kasiskiego</h3><p>Powiększająca się seria powtarzających się fragmentów szyfrogramu wskazuje odległości będące wielokrotnościami długości klucza. Ich największy wspólny dzielnik może ujawnić $L$.</p><div class="formula">$$\gcd(14,21,35)=7$$</div><p><b>Znaczenie:</b> kandydaci na długość klucza pozwalają podzielić szyfrogram na niezależne przesunięcia.</p></article>
+          <article class="math-card reveal"><div class="math-number">04</div><h3>Indeks Koincydencji</h3><p>Mierzy prawdopodobieństwo, że losowo wybrane dwie litery będą identyczne.</p><div class="formula">$$IC=\frac{\sum_{i=0}^{25}n_i(n_i-1)}{N(N-1)}$$</div><p><b>Przykład:</b> dla języka angielskiego IC wynosi około 0,066, dla losowego tekstu około 0,038.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="dziedzictwo" class="section section-observed">
+      <div class="container">
+        <header class="section-heading reveal"><p class="eyebrow">Współczesne echo</p><h2>Dziedzictwo i zastosowania</h2></header>
+        <div class="legacy-grid">
+          <article class="legacy-card reveal"><div class="legacy-icon">⊕</div><h3>Szyfry strumieniowe i XOR</h3><p>Współczesne szyfry, np. ChaCha20 i tryb CTR AES w TLS 1.3, generują strumień szyfrujący i łączą go z tekstem operacją $\oplus$.</p></article>
+          <article class="legacy-card reveal"><div class="legacy-icon">1×</div><h3>Klucz jednorazowy</h3><p>One-Time Pad osiąga doskonałą tajność Shannona, gdy klucz jest losowy, tajny i użyty dokładnie raz.</p></article>
+          <article class="legacy-card reveal"><div class="legacy-icon">↔</div><h3>Komunikatory E2EE</h3><p>Signal i WhatsApp wykorzystują Double Ratchet, mechanizm rotujący klucze i ograniczający skutki kompromitacji.</p></article>
+          <article class="legacy-card reveal"><div class="legacy-icon">×2</div><h3>Niepowtarzanie klucza</h3><p>Błędy WEP i ataki „Two-Time Pad” pokazują, że ponowne użycie klucza ujawnia zależności między wiadomościami.</p></article>
+          <article class="legacy-card reveal"><div class="legacy-icon">✦</div><h3>Łączność wojskowa</h3><p>Podczas wojny secesyjnej wykorzystywano mosiężne dyski Vigenère’a do szyfrowania depesz.</p></article>
+          <article class="legacy-card reveal"><div class="legacy-icon">CTF</div><h3>Edukacja i CTF</h3><p>Zadania kryptoanalityczne uczą rozpoznawania szyfrów, analizy statystycznej i walidacji hipotez.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="laboratorium" class="section section-alt section-observed">
+      <div class="container">
+        <header class="section-heading reveal"><p class="eyebrow">Warsztat praktyczny</p><h2>Laboratorium kryptoanalityczne</h2></header>
+        <div class="lab-grid">
+          <article class="lab-card reveal">
+            <header class="lab-header"><span>01</span><h3>Maszyna szyfrująca Vigenère’a</h3></header>
+            <div class="lab-controls">
+              <label>Alfabet<select id="cipherAlphabet"><option value="latin">Łaciński: 26 liter</option><option value="polish">Polski: 32 znaki</option></select></label>
+              <label>Słowo kluczowe<input id="cipherKey" type="text" value="LATO" placeholder="np. LATO"></label>
+              <label class="full">Tekst wiadomości<textarea id="cipherText" rows="4" placeholder="Wpisz wiadomość…">WITAJ SWIECIE</textarea></label>
+            </div>
+            <div class="align-preview" id="alignPreview"></div>
+            <div class="button-row">
+              <button class="button button-primary" id="encryptBtn">Zaszyfruj</button>
+              <button class="button button-secondary" id="decryptBtn">Deszyfruj</button>
+              <button class="icon-button" id="sampleBtn" title="Wstaw przykład">Przykład</button>
+              <button class="icon-button" id="clearCipherBtn" title="Wyczyść">Wyczyść</button>
+              <button class="icon-button" id="copyResultBtn" title="Kopiuj wynik">Kopiuj</button>
+            </div>
+            <label class="full">Wynik<textarea id="cipherResult" rows="3" readonly></textarea></label>
+            <details class="calculation-details"><summary>Pokaż obliczenia krok po kroku</summary><div id="calculationTable"></div></details>
+          </article>
+
+          <article class="lab-card reveal">
+            <header class="lab-header"><span>02</span><h3>Analizator statystyczny</h3></header>
+            <label class="full">Szyfrogram<textarea id="analysisText" rows="5" placeholder="Wklej szyfrogram…"></textarea></label>
+            <div class="button-row"><button class="button button-primary" id="analyzeBtn">Oblicz wynik</button><button class="icon-button" id="importResultBtn">Pobierz z maszyny</button></div>
+            <div class="analysis-metrics">
+              <div><span>Indeks Koincydencji</span><strong id="icValue">?</strong></div>
+              <div><span>Automatyczna diagnoza</span><strong id="icDiagnosis">?</strong></div>
+            </div>
+            <div id="kasiskiResult" class="kasiski-box"><b>Test Kasiskiego</b><span>Uruchom analizę, aby znaleźć powtarzające się trigramy i ich NWD.</span></div>
+            <div class="chart-wrap"><div class="chart-title">Częstość liter</div><div id="frequencyChart" class="frequency-chart"></div></div>
+          </article>
+        </div>
+
+        <div class="attack-grid">
+          <article class="attack-card reveal">
+            <header class="attack-header">
+              <span>03</span>
+              <div><p class="eyebrow">Warsztat kryptoanalityczny</p><h3>Rozłożenie szyfrogramu na kolumny</h3></div>
+            </header>
+            <div class="attack-controls">
+              <label>Długość klucza
+                <input id="columnKeyLength" type="range" min="1" max="12" value="4">
+                <output id="columnKeyLengthValue">4</output>
+              </label>
+              <button id="columnAnalyzeBtn" class="button button-primary">Rozdziel kolumny</button>
+            </div>
+            <div id="columnWorkspace" class="column-workspace" aria-live="polite">
+              Wklej szyfrogram i wybierz długość klucza.
+            </div>
+          </article>
+
+          <article class="attack-card reveal">
+            <header class="attack-header">
+              <span>04</span>
+              <div><p class="eyebrow">Porównanie odporności</p><h3>Cezar czy Vigenère?</h3></div>
+            </header>
+            <div class="comparison">
+              <label>Wiadomość
+                <input id="comparisonText" value="ATAK ODSTRASZA" maxlength="60">
+              </label>
+              <label>Klucz
+                <input id="comparisonKey" value="KOD" maxlength="12">
+              </label>
+            </div>
+            <div class="comparison-results">
+              <div>
+                <span>Caesar: przesunięcie 3</span>
+                <code id="caesarOutput"></code>
+              </div>
+              <div>
+                <span>Vigenère: klucz KOD</span>
+                <code id="vigenereOutput"></code>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="gra" class="section section-observed">
+      <div class="container">
+        <header class="section-heading reveal"><p class="eyebrow">Misja kryptoanalityczna</p><h2>Złam szyfrogram i zgarnij punkty</h2></header>
+        <div class="game-layout">
+          <article class="game-card reveal">
+            <div class="game-top">
+              <div><span>Poziom trudności</span><div class="difficulty" role="group" aria-label="Poziom trudności"><button class="active" data-level="kadet">Kadet</button><button data-level="analityk">Analityk</button><button data-level="mistrz">Mistrz</button></div></div>
+              <div class="scoreboard"><div><span>Punkty</span><strong id="gameScore">100</strong></div><div><span>Depesze</span><strong id="brokenCount">0</strong></div></div>
+            </div>
+            <div class="cipher-task"><span>Szyfrogram przechwycony</span><code id="gameCipher"></code></div>
+            <div class="key-entry"><span>Wpisz hasło kluczowe</span><div id="keyInputs" class="key-inputs"></div></div>
+            <div class="decoded-result"><span>Rozszyfrowana wiadomość</span><code id="decodedText"></code></div>
+            <div class="hint-row"><button class="hint-button" data-hint="theme">Podpowiedź tematyczna <b>−15</b></button><button class="hint-button" data-hint="letter">Najczęstsza litera <b>−20</b></button><button class="hint-button" data-hint="key">Odkryj literę klucza <b>−25</b></button></div>
+            <div id="gameMessage" class="game-message" role="status"></div>
+            <button id="nextChallenge" class="button button-primary hidden">Wylosuj kolejne wyzwanie</button>
+          </article>
+
+          <aside class="quiz-card reveal">
+            <header class="quiz-header"><span>Quiz wiedzy</span><strong id="quizProgress">Pytanie 1 / 10</strong></header>
+            <div class="progress-track"><div id="quizProgressBar"></div></div>
+            <div id="quizContent"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing section-alt">
+      <div class="container closing-inner reveal"><p class="eyebrow">Podsumowanie</p><h2>Od szyfru ręcznego do szyfrów strumieniowych</h2><p>Szyfr Vigenère’a był ważnym mostem między klasyczną kryptografią a współczesną ochroną informacji. Współcześnie jego mechanizm przesunięć jest historycznym inspiratorem szyfrów strumieniowych, które muszą działać z niepowtarzalnym, kryptograficznie losowym kluczem.</p></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div><a class="brand footer-brand" href="#start"><span>Vigenère<b>Lab</b></span></a><p>Interaktywny portal edukacyjny poświęcony historii, matematyce i kryptoanalizie szyfru Vigenère’a.</p></div>
+      <div><h3>Szybkie linki</h3><a href="#historia">Historia</a><a href="#matematyka">Matematyka</a><a href="#laboratorium">Laboratorium</a></div>
+      <div><h3>Misja projektu</h3><p>Strona ma charakter naukowo-edukacyjny i prezentuje kryptografię klasyczną oraz współczesne pojęcia kryptologiczne.</p></div>
+    </div>
+    <div class="container footer-bottom"><span>© 2026 VigenèreLab</span><span>Stworzone z myślą o uczniach i pasjonatach kryptologii</span></div>
+  </footer>
+  <button id="backToTop" class="back-to-top" aria-label="Wróć na początek strony">↑</button>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
